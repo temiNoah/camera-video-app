@@ -9,14 +9,23 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.teminoah.snaphatcamera"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.teminoah.snaphatcamera",
+      "permissions":[
+        "android.permission.READ_EXTERNAL_STORAGE" , 
+        "android.permission.WRITE_EXTERNAL_STORAGE" ,
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -32,6 +41,24 @@
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-video",
+      "expo-web-browser",
+      [
+        "expo-media-library",
+        {
+          "photosPermission":"Allow $(PRODUCT_NAME) to access your photos.",
+          "savePhotosPermission":"Allow $(PRODUCT_NAME) to save photos.",
+          "isAccessMediaLocationEnabled":true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission":"Allow $(PRODUCT_NAME) to access your camera",
+          "microphonePermission":"Allow $(PRODUCT_NAME) to access your microphone",
+          "recordAudioAndroid":true
         }
       ]
     ],

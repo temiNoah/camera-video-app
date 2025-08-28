@@ -21,7 +21,16 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
+         <Stack.Screen name="onboarding" options={{
+           presentation:'fullScreenModal',
+           headerShown:false,
+           animation:'fade'
+         }}/>
+          <Stack.Screen name="media-library" options={{
+           presentation:'modal',
+          //  headerShown:false,
+         }}/>
+         <Stack.Screen name="+not-found" />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
